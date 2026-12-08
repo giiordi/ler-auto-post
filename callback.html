@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorization complete — Ler Auto Post</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; background: #fff8ec; }
+  h1 { color: #7a4a00; }
+  .card { background: #fff; border: 1px solid #e8d9b0; border-radius: 12px; padding: 24px; }
+  #code { word-break: break-all; background: #fff8ec; border: 1px dashed #c9a24a; border-radius: 8px; padding: 16px; font-family: ui-monospace, monospace; font-size: 18px; }
+  button { margin-top: 12px; padding: 10px 18px; font-size: 16px; border-radius: 8px; border: 1px solid #8a5a00; background: #8a5a00; color: #fff; cursor: pointer; }
+  .error { color: #a00; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Authorization complete</h1>
+  <p>Your TikTok authorization code is below. Copy it and paste it back into the setup where it was requested. This code is single-use and expires shortly.</p>
+  <div id="code">Loading…</div>
+  <button id="copyBtn" type="button" onclick="copyCode()">Copy code</button>
+  <p id="status"></p>
+  <p><a href="index.html">← Back to Ler Auto Post</a></p>
+</div>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("code");
+  var el = document.getElementById("code");
+  var btn = document.getElementById("copyBtn");
+  if (code) {
+    el.textContent = code;
+  } else {
+    el.textContent = "No authorization code was found in this URL.";
+    el.className = "error";
+    btn.style.display = "none";
+  }
+  function copyCode() {
+    var c = document.getElementById("code").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () {
+        document.getElementById("status").textContent = "Copied.";
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = c; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      document.getElementById("status").textContent = "Copied.";
+    }
+  }
+</script>
+</body>
+</html>
